@@ -1,0 +1,17 @@
+# Build / runtime
+bin/
+obj/
+dist/
+*.log
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Local state
+.wot/
