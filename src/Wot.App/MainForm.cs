@@ -300,7 +300,7 @@ public sealed class MainForm : Form
     {
         var count = list.Count();
         var rows = Math.Max(1, (count + 1) / 2);
-        var height = Math.Min(rows * 124, Math.Max(124, contentHost.Height - 60));
+        var height = rows * 128;
         contentHost.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
         contentHost.RowStyles.Add(new RowStyle(SizeType.Absolute, height));
         contentHost.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
