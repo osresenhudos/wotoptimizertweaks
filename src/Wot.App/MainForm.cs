@@ -461,7 +461,7 @@ public sealed class MainForm : Form
         static RegSpec Hklm(string key, string name, object value) =>
             new(RegistryHive.LocalMachine, key, name, value, RegistryValueKind.DWord);
 
-        return new List<WotAction>
+        var list = new List<WotAction>
         {
             new DiagAction(),
             new DnsFlushAction(),
@@ -530,6 +530,8 @@ public sealed class MainForm : Form
                 "Desativa o serviço de roteamento de mensagens WAP push (dmwappushservice). Raramente necessário em desktop.", "low",
                 new RegSpec(RegistryHive.LocalMachine, @"SYSTEM\CurrentControlSet\Services\dmwappushservice", "Start", 4, RegistryValueKind.DWord, true)),
         };
+        list.AddRange(ZynxPack.Build());
+        return list;
     }
 
     [StructLayout(LayoutKind.Sequential)]
